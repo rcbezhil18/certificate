@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Certificate</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <main class="container verify-page">
+      <section class="panel">
+        <h2>Verify Certificate</h2>
+        <div class="inline-row">
+          <input
+            type="text"
+            id="certIdInput"
+            placeholder="Enter Certificate ID (e.g. EVT2026-0001)"
+          />
+          <button id="verifyBtn">Verify</button>
+          <a href="/">Back to Dashboard</a>
+        </div>
+        <div id="verifyResult" class="status"></div>
+      </section>
+    </main>
+
+    <script>
+      const certIdInput = document.getElementById("certIdInput");
+      const verifyBtn = document.getElementById("verifyBtn");
+      const verifyResult = document.getElementById("verifyResult");
+
+      verifyBtn.addEventListener("click", async () => {
+        const certId = certIdInput.value.trim();
+        if (!certId) {
+          verifyResult.textContent = "Please enter a certificate ID.";
+          verifyResult.className = "status error";
+          return;
+        }
+
+        verifyResult.textContent = "Checking...";
+        verifyResult.className = "status";
+        const res = await fetch(`/verify/${encodeURIComponent(certId)}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          verifyResult.textContent = `Invalid: ${data.message || "Not found"}`;
+          verifyResult.className = "status error";
+          return;
+        }
+
+        verifyResult.innerHTML = `
+          <strong>Status:</strong> ${data.status}<br/>
+          <strong>Name:</strong> ${data.name}<br/>
+          <strong>Event:</strong> ${data.event_name || "-"}<br/>
+          <strong>Date:</strong> ${data.date || "-"}<br/>
+          <strong>College:</strong> ${data.college_name || "-"}<br/>
+          <strong>Certificate ID:</strong> ${data.certificate_id}
+        `;
+        verifyResult.className = "status success";
+      });
+    </script>
+  </body>
+</html>

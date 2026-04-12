@@ -1,0 +1,15 @@
+# Free tier: https://render.com — connect this GitHub repo as a Web Service.
+# Set FLASK_CORS_ORIGINS to your Vercel URL(s), e.g. https://your-app.vercel.app
+
+services:
+  - type: web
+    name: cert-generator-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: FLASK_CORS_ORIGINS
+        sync: false

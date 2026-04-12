@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.env
+.env.*
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+app/static/dist/
+npm-debug.log*
+
+# Local data (do not commit uploads or generated certs)
+app/database.db
+app/uploads/
+app/generated/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

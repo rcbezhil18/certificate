@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart E-Certificate Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar glass">
+        <h1>Smart Certify</h1>
+        <nav>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#designer">Template Designer</a>
+          <a href="#data">Upload Data</a>
+          <a href="#generate">Generate</a>
+          <a href="/verify">Verification</a>
+        </nav>
+        <button id="darkModeToggle" class="btn subtle">Toggle Dark Mode</button>
+      </aside>
+
+      <main class="workspace">
+        <section id="dashboard" class="panel glass">
+          <div class="title-row">
+            <h2>Dynamic E-Certificate Studio</h2>
+            <span class="badge">Modern SaaS UI</span>
+          </div>
+          <p>Create unlimited placeholders, map to any Excel format, and bulk generate certificates.</p>
+        </section>
+
+        <section id="designer" class="panel glass">
+          <h3>Template Designer</h3>
+          <div class="toolbar">
+            <input type="file" id="templateInput" accept=".png,.jpg,.jpeg" />
+            <button id="uploadTemplateBtn" class="btn">Upload Template</button>
+            <input type="text" id="newPlaceholderInput" placeholder="placeholder (e.g. department)" />
+            <button id="addFieldBtn" class="btn">Add Dynamic Field</button>
+            <button id="previewBtn" class="btn subtle">Refresh Preview</button>
+          </div>
+
+          <div class="designer-grid">
+            <div class="field-panel">
+              <label>Selected Field</label>
+              <select id="fieldSelector"></select>
+              <label>Placeholder</label>
+              <input type="text" id="placeholderInput" />
+              <label>X</label>
+              <input type="number" id="xInput" />
+              <label>Y</label>
+              <input type="number" id="yInput" />
+              <label>Font Family</label>
+              <select id="fontFamilyInput">
+                <option value="Inter">Inter</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Arial">Arial</option>
+              </select>
+              <label>Font Size</label>
+              <input type="range" id="fontSizeInput" min="12" max="140" />
+              <label>Color</label>
+              <input type="color" id="colorInput" />
+              <label>Letter Spacing</label>
+              <input type="range" id="letterSpacingInput" min="0" max="12" />
+              <div class="inline">
+                <label><input type="checkbox" id="boldInput" />Bold</label>
+                <label><input type="checkbox" id="italicInput" />Italic</label>
+              </div>
+              <label>Alignment</label>
+              <select id="alignInput">
+                <option value="left">Left</option>
+                <option value="center">Center</option>
+                <option value="right">Right</option>
+              </select>
+              <div class="inline">
+                <button id="saveFieldBtn" class="btn">Save Field</button>
+                <button id="removeFieldBtn" class="btn danger">Remove</button>
+              </div>
+            </div>
+
+            <div class="preview-wrap">
+              <canvas id="previewCanvas" width="1200" height="850"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="data" class="panel glass">
+          <h3>Upload Data + Smart Mapping</h3>
+          <div class="toolbar">
+            <input type="file" id="sheetInput" accept=".csv,.xls,.xlsx" />
+            <button id="uploadSheetBtn" class="btn">Upload Sheet</button>
+          </div>
+          <div id="dataPreview" class="mini-grid"></div>
+          <div id="mappingContainer" class="mapping-grid"></div>
+        </section>
+
+        <section id="generate" class="panel glass">
+          <h3>Generate Certificates</h3>
+          <div class="toolbar">
+            <input type="text" id="idPrefixInput" value="EVT2026" />
+            <select id="formatInput">
+              <option value="png">PNG</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <button id="generateBtn" class="btn">Generate Bulk</button>
+            <a id="downloadLink" class="btn hidden">Download ZIP</a>
+          </div>
+          <div class="progress">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="statusBox" class="status"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
